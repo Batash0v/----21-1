@@ -1,0 +1,239 @@
+/* web/static/style.css - единый файл стилей всего сайта */
+
+:root {
+    --text: #222;
+    --muted: #666;
+    --line: #cccccc;
+    --head-bg: #f0f0f0;
+    --accent: #2a6ebb;
+    --danger: #b00020;
+    --ok: #1b6e2d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.45;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+}
+
+a {
+    color: var(--accent);
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin: 20px 0 14px;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 28px 0 10px;
+}
+
+/* ---------- шапка и навигация ---------- */
+
+header {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 12px 0;
+}
+
+.brand {
+    margin-right: 8px;
+}
+
+.user {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.email {
+    color: var(--muted);
+}
+
+/* ---------- кнопки ---------- */
+
+button,
+.button {
+    display: inline-block;
+    font: inherit;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #f7f7f7;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: #ebebeb;
+}
+
+button.danger {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: #ffffff;
+}
+
+button.danger:hover {
+    background: #fdecee;
+}
+
+/* ---------- формы ---------- */
+
+label {
+    display: block;
+}
+
+form p {
+    margin: 0 0 14px;
+}
+
+form.inline {
+    display: inline;
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=number],
+input[type=date],
+select {
+    font: inherit;
+    width: 100%;
+    max-width: 320px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.error {
+    color: var(--danger);
+}
+
+span.error {
+    font-size: 0.9em;
+}
+
+.notice {
+    color: var(--ok);
+}
+
+/* ---------- панель с кнопками и фильтрами ---------- */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 16px;
+    margin: 14px 0;
+}
+
+.filter input[type=date],
+.filter input[type=number],
+.filter select {
+    width: auto;
+}
+
+/* ---------- таблицы ---------- */
+
+.table-wrap {
+    overflow-x: auto; /* на узком экране таблица прокручивается, а не ломает страницу */
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background: var(--head-bg);
+}
+
+.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions form {
+    margin-left: 8px;
+}
+
+/* ---------- графики ---------- */
+
+.chart-box {
+    max-width: 700px;
+    margin: 10px 0 25px;
+}
+
+.chart-small {
+    max-width: 400px;
+}
+
+/* ---------- узкие экраны (телефоны) ---------- */
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 10px 30px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .user {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 4px 6px;
+        font-size: 0.9rem;
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=password],
+    input[type=number],
+    input[type=date],
+    select {
+        max-width: 100%;
+    }
+}

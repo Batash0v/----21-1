@@ -1,0 +1,37 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+
+{{with .Errors.form}}<p class="error">{{.}}</p>{{end}}
+
+<form method="POST" action="{{.Action}}">
+    <p>
+        <label>Сумма, ₽<br>
+        <input type="text" name="amount" inputmode="decimal" placeholder="например, 250.50" required value="{{.Form.Amount}}"></label>
+        {{with .Errors.amount}}<br><span class="error">{{.}}</span>{{end}}
+    </p>
+    <p>
+        <label>Категория<br>
+        <select name="category_id" required>
+            <option value="">Выберите категорию</option>
+            {{range .Categories}}
+            <option value="{{.ID}}" {{if eq .ID $.Form.CategoryID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select></label>
+        {{with .Errors.category}}<br><span class="error">{{.}}</span>{{end}}
+    </p>
+    <p>
+        <label>Описание<br>
+        <input type="text" name="description" required value="{{.Form.Description}}"></label>
+        {{with .Errors.description}}<br><span class="error">{{.}}</span>{{end}}
+    </p>
+    <p>
+        <label>Дата<br>
+        <input type="date" name="date" required value="{{.Form.Date}}"></label>
+        {{with .Errors.date}}<br><span class="error">{{.}}</span>{{end}}
+    </p>
+    <p>
+        <button type="submit">{{.Button}}</button>
+        <a href="/">Отмена</a>
+    </p>
+</form>
+{{end}}

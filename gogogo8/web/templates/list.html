@@ -1,0 +1,61 @@
+{{define "content"}}
+<h1>Список трат</h1>
+
+<p class="toolbar">
+    <a href="/expenses/new" class="button">Добавить трату</a>
+    <a href="/export?category={{.Filter.CategoryID}}&amp;from={{.Filter.DateFrom}}&amp;to={{.Filter.DateTo}}">Скачать CSV (по текущему фильтру)</a>
+</p>
+
+<form method="GET" action="/" class="filter">
+    <label>Категория
+        <select name="category">
+            <option value="0">Все категории</option>
+            {{range .Categories}}
+            <option value="{{.ID}}" {{if eq .ID $.Filter.CategoryID}}selected{{end}}>{{.Name}}</option>
+            {{end}}
+        </select>
+    </label>
+    <label>С
+        <input type="date" name="from" value="{{.Filter.DateFrom}}">
+    </label>
+    <label>По
+        <input type="date" name="to" value="{{.Filter.DateTo}}">
+    </label>
+    <button type="submit">Показать</button>
+    <a href="/">Сбросить</a>
+</form>
+
+{{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+
+{{if .Expenses}}
+<div class="table-wrap">
+    <table>
+        <tr>
+            <th>Дата</th>
+            <th>Категория</th>
+            <th>Описание</th>
+            <th>Сумма, ₽</th>
+            <th>Действия</th>
+        </tr>
+        {{range .Expenses}}
+        <tr>
+            <td>{{.Date}}</td>
+            <td>{{.CategoryName}}</td>
+            <td>{{.Description}}</td>
+            <td class="num">{{printf "%.2f" .Amount}}</td>
+            <td class="actions">
+                <a href="/expenses/{{.ID}}/edit">Изменить</a>
+                <form method="POST" action="/expenses/{{.ID}}/delete" class="inline" onsubmit="return confirm('Удалить эту трату?');">
+                    <button type="submit" class="danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {{end}}
+    </table>
+</div>
+
+<p>Итого: <b>{{printf "%.2f" .Total}} ₽</b></p>
+{{else}}
+<p>Трат не найдено. Нажмите «Добавить трату», чтобы создать первую.</p>
+{{end}}
+{{end}}
